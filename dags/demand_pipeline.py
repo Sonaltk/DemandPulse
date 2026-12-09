@@ -220,6 +220,35 @@ def demandpulse_sales_pipeline():
 
         return uploaded_files
 
+
+    
+    # TASK 6: Load processed sales data into PostgreSQL
+
+    @task
+    def load_to_postgres(processed_path, uploaded_files):
+
+        if not uploaded_files:
+            raise ValueError(
+                "No Parquet files were uploaded to S3."
+            )
+
+        from src.database.load_parquet_to_postgres import (
+            load_sales_to_postgres
+        )
+
+        count = load_sales_to_postgres(
+            parquet_path=processed_path
+        )
+
+        print(
+            f"Successfully loaded {count} records into PostgreSQL."
+        )
+
+        return count
+
+
+
+
     
     raw_file = generate_sales_data()
 
@@ -227,9 +256,19 @@ def demandpulse_sales_pipeline():
 
     s3_uri = upload_raw_to_s3(validated_file)
 
-    processed_path = transform_sales_data(validated_file, s3_uri)
+    processed_path = transform_sales_data(
+        validated_file,
+        s3_uri
+    )
 
-    upload_processed_to_s3(processed_path)
+    uploaded_files = upload_processed_to_s3(
+        processed_path
+    )
+
+    load_to_postgres(
+        processed_path,
+        uploaded_files
+    )
 
 
 # Register the DAG

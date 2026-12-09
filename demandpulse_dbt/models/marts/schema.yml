@@ -63,3 +63,20 @@ models:
         tests:
           - not_null
 
+  - name: store_performance
+    description: "Store-level sales performance metrics"
+    columns:
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+      - name: total_revenue
+        tests:
+          - not_null
+      - name: total_transactions
+        tests:
+          - not_null
+      - name: average_transaction_value
+        tests:
+          - not_null
+
