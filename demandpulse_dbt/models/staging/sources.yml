@@ -1,0 +1,14 @@
+
+version: 2
+
+sources:
+  - name: sales
+    description: "Sales data loaded by the DemandPulse Airflow pipeline"
+    schema: public
+
+    tables:
+      - name: stg_sales
+        description: "Validated and transformed retail sales transactions"
+        columns:
+          - name: transaction_id
+            description: "Unique identifier for each transaction"

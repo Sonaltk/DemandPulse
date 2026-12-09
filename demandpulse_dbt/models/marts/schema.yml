@@ -1,0 +1,65 @@
+
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Fact table containing retail sales transactions"
+
+    columns:
+      - name: transaction_id
+        description: "Unique transaction identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: order_date
+        tests:
+          - not_null
+
+      - name: store_id
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: sales_amount
+        tests:
+          - not_null
+
+  - name: daily_sales_summary
+    description: "Daily aggregated retail sales metrics"
+
+    columns:
+      - name: order_date
+        description: "Date of sales transactions"
+        tests:
+          - unique
+          - not_null
+
+      - name: total_revenue
+        tests:
+          - not_null
+
+      - name: total_transactions
+        tests:
+          - not_null
+  
+  - name: product_performance
+    description: "Aggregated sales performance for each product"
+
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+      - name: total_revenue
+        tests:
+          - not_null
+
+      - name: total_transactions
+        tests:
+          - not_null
+
