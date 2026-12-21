@@ -35,3 +35,5 @@ models/*
 .DS_Store
 data/interim/
 data/interim/
+
+.pytest_cache/

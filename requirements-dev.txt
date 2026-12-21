@@ -1,0 +1,11 @@
+pytest
+pyspark==3.5.7
+pandas
+numpy
+scipy
+scikit-learn
+lightgbm
+fastapi
+httpx
+psycopg2-binary
+prometheus-fastapi-instrumentator
