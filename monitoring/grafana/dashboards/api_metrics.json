@@ -1,0 +1,50 @@
+{
+  "title": "DemandPulse - API Metrics",
+  "uid": "demandpulse-api",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Requests per second, by endpoint and status",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "demandpulse-prom" },
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "prometheus", "uid": "demandpulse-prom" },
+        "expr": "sum by (handler, status) (rate(http_requests_total[1m]))",
+        "legendFormat": "{{handler}} ({{status}})"
+      }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Latency, 95th percentile",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "demandpulse-prom" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "prometheus", "uid": "demandpulse-prom" },
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_highr_seconds_bucket[1m])))",
+        "legendFormat": "p95"
+      }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Error responses (4xx and 5xx), last hour",
+      "gridPos": { "h": 5, "w": 12, "x": 0, "y": 9 },
+      "datasource": { "type": "prometheus", "uid": "demandpulse-prom" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "prometheus", "uid": "demandpulse-prom" },
+        "expr": "sum(increase(http_requests_total{status=~\"4xx|5xx\"}[1h]))"
+      }]
+    }
+  ]
+}

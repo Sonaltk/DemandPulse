@@ -1,0 +1,69 @@
+{
+  "title": "DemandPulse - Data Drift",
+  "uid": "demandpulse-drift",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "time": { "from": "2011-08-29T00:00:00.000Z", "to": "2011-12-12T00:00:00.000Z" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "PSI by feature (0.1 = warn, 0.2 = drift)",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 0 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": { "thresholdsStyle": { "mode": "line" } },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 0.1 },
+              { "color": "red", "value": 0.2 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+        "editorMode": "code",
+        "format": "time_series",
+        "rawQuery": true,
+        "rawSql": "SELECT data_through::timestamp AS time, MAX(psi) FILTER (WHERE feature = 'units') AS units, MAX(psi) FILTER (WHERE feature = 'roll_mean_8') AS roll_mean_8, MAX(psi) FILTER (WHERE feature = 'roll_std_4') AS roll_std_4, MAX(psi) FILTER (WHERE feature = 'active_rate_8') AS active_rate_8, MAX(psi) FILTER (WHERE feature = 'price_lag_1') AS price_lag_1, MAX(psi) FILTER (WHERE feature = 'trend_4_vs_26') AS trend_4_vs_26 FROM drift_metrics GROUP BY data_through ORDER BY 1"
+      }]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Latest drift check",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 10 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+        "editorMode": "code",
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT feature, psi, ks_stat, status FROM drift_metrics WHERE data_through = (SELECT MAX(data_through) FROM drift_metrics) ORDER BY psi DESC"
+      }]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Alert status",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 10 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+        "editorMode": "code",
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT blend_worse_than_baseline AS \"blend worse than baseline (3 wks)\", sustained_drift AS \"drift for 2+ weeks\" FROM monitoring_status"
+      }]
+    }
+  ]
+}

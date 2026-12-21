@@ -1,0 +1,57 @@
+{
+  "title": "DemandPulse - Forecast Accuracy",
+  "uid": "demandpulse-accuracy",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "time": { "from": "2011-08-29T00:00:00.000Z", "to": "2011-12-12T00:00:00.000Z" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "WAPE by forecast week (%, lower is better)",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 0 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+      "fieldConfig": { "defaults": { "unit": "percent" }, "overrides": [] },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+        "editorMode": "code",
+        "format": "time_series",
+        "rawQuery": true,
+        "rawSql": "SELECT forecast_week::timestamp AS time, wape * 100 AS \"blend (shipped)\", baseline_wape * 100 AS \"8-week average\", model_wape * 100 AS \"LightGBM only\" FROM forecast_accuracy ORDER BY 1"
+      }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Bias (%): above 0 = over-forecast, below 0 = under-forecast",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 9 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+      "fieldConfig": { "defaults": { "unit": "percent" }, "overrides": [] },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+        "editorMode": "code",
+        "format": "time_series",
+        "rawQuery": true,
+        "rawSql": "SELECT forecast_week::timestamp AS time, bias * 100 AS \"bias\" FROM forecast_accuracy ORDER BY 1"
+      }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Total units: forecast vs actual",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 9 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "demandpulse-pg" },
+        "editorMode": "code",
+        "format": "time_series",
+        "rawQuery": true,
+        "rawSql": "SELECT forecast_week::timestamp AS time, actual_units AS \"actual\", forecast_units AS \"forecast\" FROM forecast_accuracy ORDER BY 1"
+      }]
+    }
+  ]
+}

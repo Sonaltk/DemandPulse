@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: DemandPulse Postgres
+    type: grafana-postgresql-datasource
+    uid: demandpulse-pg
+    access: proxy
+    url: postgres:5432
+    user: ${POSTGRES_USER}
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}
+    jsonData:
+      database: ${POSTGRES_ANALYTICS_DB}
+      sslmode: disable
+      postgresVersion: 1600
