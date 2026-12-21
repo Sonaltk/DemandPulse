@@ -1,82 +1,17 @@
-
 version: 2
 
 models:
-  - name: fct_sales
-    description: "Fact table containing retail sales transactions"
-
+  - name: fct_forecast_vs_actual
     columns:
-      - name: transaction_id
-        description: "Unique transaction identifier"
-        tests:
-          - unique
-          - not_null
-
-      - name: order_date
-        tests:
-          - not_null
-
-      - name: store_id
-        tests:
-          - not_null
-
-      - name: product_id
-        tests:
-          - not_null
-
-      - name: sales_amount
-        tests:
-          - not_null
-
-  - name: daily_sales_summary
-    description: "Daily aggregated retail sales metrics"
-
+      - name: stock_code
+        tests: [not_null]
+      - name: actual_units
+        tests: [not_null]
+  - name: sku_performance
     columns:
-      - name: order_date
-        description: "Date of sales transactions"
-        tests:
-          - unique
-          - not_null
-
-      - name: total_revenue
-        tests:
-          - not_null
-
-      - name: total_transactions
-        tests:
-          - not_null
-  
-  - name: product_performance
-    description: "Aggregated sales performance for each product"
-
+      - name: stock_code
+        tests: [not_null, unique]
+  - name: weekly_sales_summary
     columns:
-      - name: product_id
-        tests:
-          - unique
-          - not_null
-
-      - name: total_revenue
-        tests:
-          - not_null
-
-      - name: total_transactions
-        tests:
-          - not_null
-
-  - name: store_performance
-    description: "Store-level sales performance metrics"
-    columns:
-      - name: store_id
-        tests:
-          - unique
-          - not_null
-      - name: total_revenue
-        tests:
-          - not_null
-      - name: total_transactions
-        tests:
-          - not_null
-      - name: average_transaction_value
-        tests:
-          - not_null
-
+      - name: week_start
+        tests: [not_null, unique]

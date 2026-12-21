@@ -1,14 +1,11 @@
-
 version: 2
 
 sources:
-  - name: sales
-    description: "Sales data loaded by the DemandPulse Airflow pipeline"
+  - name: demandpulse
+    description: "Tables loaded by the DemandPulse Airflow pipeline"
     schema: public
-
     tables:
-      - name: stg_sales
-        description: "Validated and transformed retail sales transactions"
-        columns:
-          - name: transaction_id
-            description: "Unique identifier for each transaction"
+      - name: weekly_demand
+        description: "One row per SKU per complete week"
+      - name: forecasts
+        description: "Next-week forecasts, one set per pipeline run date"
